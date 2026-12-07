@@ -1,0 +1,19 @@
+# ---------------------------------------------------------------------------
+# PRODUCTION profile - file-based H2, web console disabled
+# ---------------------------------------------------------------------------
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/permitdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ${H2_PASSWORD:change-me}
+  h2:
+    console:
+      enabled: false
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    root: WARN
+    com.aerogate.permit: INFO

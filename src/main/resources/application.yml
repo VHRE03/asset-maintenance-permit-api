@@ -1,0 +1,78 @@
+# ---------------------------------------------------------------------------
+# Asset Maintenance Permit API - base configuration (applies to all profiles)
+# ---------------------------------------------------------------------------
+spring:
+  application:
+    name: asset-maintenance-permit-api
+  profiles:
+    active: dev
+
+  # Default datasource: in-memory H2 shared by every profile unless overridden
+  datasource:
+    url: jdbc:h2:mem:permitdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    # Never tie entity loading to an HTTP request lifecycle
+    open-in-view: false
+    hibernate:
+      # The schema is fully owned by Flyway.
+      # TODO [Inc 3] switch to `validate` once the JPA entities are implemented
+      ddl-auto: none
+    properties:
+      hibernate:
+        format_sql: true
+
+  # Database schema migrations
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  # H2 web console (disabled in the `prod` profile)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when-authorized
+  info:
+    env:
+      enabled: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+# ---------------------------------------------------------------------------
+# Business policies bound to PermitPolicyProperties (immutable record)
+# ---------------------------------------------------------------------------
+permit:
+  policy:
+    max-active-permits-per-asset: 3
+    max-permit-duration-days: 30
+    criticalities-requiring-supervisor-approval:
+      - HIGH
+      - CRITICAL
+    expiry:
+      default-validity-days: 15
+      grace-period-days: 2
+
+logging:
+  level:
+    root: INFO
