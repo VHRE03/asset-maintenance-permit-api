@@ -3,7 +3,7 @@ package com.aerogate.permit;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.aerogate.permit.config.PermitPolicyProperties;
-import com.aerogate.permit.entity.AssetCriticality;
+import com.aerogate.permit.modules.industrialasset.model.enums.AssetCriticality;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

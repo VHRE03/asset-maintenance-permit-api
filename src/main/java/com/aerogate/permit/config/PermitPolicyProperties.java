@@ -1,6 +1,6 @@
 package com.aerogate.permit.config;
 
-import com.aerogate.permit.entity.AssetCriticality;
+import com.aerogate.permit.modules.industrialasset.model.enums.AssetCriticality;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;

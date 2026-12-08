@@ -74,13 +74,15 @@ asset-maintenance-permit-api/
 ├── src/main/java/com/aerogate/permit/
 │   ├── AssetMaintenancePermitApiApplication.java   # entry point
 │   ├── config/                                     # PermitPolicyProperties, SecurityConfig, lifecycle diagnostics
-│   ├── controller/                                 # TODO: REST controllers
+│   ├── controller/                                 # TODO: REST controllers (base packages, may move under modules/)
 │   ├── dto/                                        # TODO: request/response records
-│   ├── entity/                                     # AssetCriticality, PermitStatus (enums only)
 │   ├── exception/                                  # domain exceptions + GlobalExceptionHandler (RFC 7807)
 │   ├── mapper/                                     # TODO: entity <-> DTO mappers
 │   ├── repository/                                 # TODO: Spring Data repositories
-│   └── service/                                    # TODO: domain services
+│   ├── service/                                    # TODO: domain services
+│   └── modules/
+│       ├── industrialasset/model/                  # IndustrialAsset entity + AssetCriticality enum
+│       └── maintenancepermit/model/                # MaintenancePermit entity + PermitStatus enum
 ├── src/main/resources/
 │   ├── application.yml / -dev / -prod
 │   └── db/migration/V1__create_assets_and_permits.sql
@@ -89,8 +91,9 @@ asset-maintenance-permit-api/
 
 ## Next steps
 
-1. **[Inc 3]** Implement the JPA entities and repositories, then switch
-   `spring.jpa.hibernate.ddl-auto` from `none` to `validate`.
+1. **[Inc 3]** Implement the Spring Data repositories, then switch
+   `spring.jpa.hibernate.ddl-auto` from `none` to `validate` (the JPA entities
+   already exist under `modules/*/model` and are verified against the schema).
 2. Implement mappers and DTO records.
 3. Implement the permit workflow services enforcing `permit.policy.*`.
 4. Implement the REST controllers (roles already configured in `SecurityConfig`).
